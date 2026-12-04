@@ -1,0 +1,66 @@
+{
+  "samples": {
+    "diddy.exe": {
+      "original_name": "BEService.exe",
+      "pdb": "BEService.pdb",
+      "arch": "x64",
+      "size": 29288168,
+      "sha256": "eb34d90021d6152c58fdea28c23f865e54c8fa1f2f14488b055732745e0bb317"
+    },
+    "diddy1.sys": {
+      "original_name": "BEDaisy.sys",
+      "pdb": "BEDaisy.pdb",
+      "arch": "x64",
+      "size": 42045168,
+      "sha256": "a0b048716fb12fea0c7a1c79444cb07e3ca696aa5b466e965e54c9a578ed1d88"
+    },
+    "diddy2.sys": {
+      "original_name": "BEDaisy.sys",
+      "pdb": "BEDaisy.pdb",
+      "arch": "ARM64",
+      "size": 4616368,
+      "sha256": "6bae28881a288d50585a264991279dea64d0a888e9be8a6343f85fda42e524e2"
+    }
+  },
+  "device_names": [
+    "\\Device\\BattlEye",
+    "\\DosDevices\\BattlEye",
+    "\\\\.\\BattlEye"
+  ],
+  "named_pipes": [
+    "\\\\.\\pipe\\BattlEye"
+  ],
+  "network_endpoints": [
+    "%S1.battleye.com"
+  ],
+  "registry_keys": [
+    "SYSTEM\\CurrentControlSet\\Services\\BEDaisy",
+    "\\Registry\\Machine\\System\\CurrentControlSet\\Services\\BEDaisy",
+    "SOFTWARE\\Microsoft\\Cryptography\\OID\\EncodingType 0\\CryptSIPDllVerifyIndirectData"
+  ],
+  "guids": [
+    "{C689AAB8-8E78-11D1-8C47-00C04FC295EE}",
+    "{DE351A43-8E59-11D0-8C47-00C04FC295EE}"
+  ],
+  "callbacks": {
+    "ObRegisterCallbacks_Altitude": "363220",
+    "arm64_ob_pre_op": "0x14044d670",
+    "arm64_load_image": "0x14044e230",
+    "arm64_create_thread": "0x14044e810",
+    "arm64_create_process_ex": "0x14044f3d0",
+    "arm64_driver_unload": "0x14044f730"
+  },
+  "irp_dispatch": {
+    "arm64_irp_mj_create": "0x14044fcf0",
+    "arm64_irp_mj_close": "0x14044fd50",
+    "arm64_irp_mj_read": "0x140450cc0",
+    "arm64_irp_mj_write": "0x140450fa0"
+  },
+  "crypto_constants": {
+    "md5_init_va": "0x140001920",
+    "sha256_k0_rva_x64_drv": "0x27204",
+    "sha512_k0_rva_x64_drv": "0x27200",
+    "crc32_poly_rva_x64_drv": "0x1a8283",
+    "fnv1a64_rva_x64_drv": "0x279c299"
+  }
+}
