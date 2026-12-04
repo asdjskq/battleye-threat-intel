@@ -1,6 +1,8 @@
 # BattlEye Kernel & User-Mode Threat Intelligence & Devirtualization
 
-Comprehensive reverse engineering, Unicorn/Z3 devirtualization, control-flow lifting, and IOC extraction for the three BattlEye targets (`BEService.exe` / `BEService.exe`, `BEDaisy_x64.sys` / `BEDaisy.sys` x64, and `BEDaisy_arm64.sys` / `BEDaisy.sys` ARM64).
+Comprehensive static reverse engineering, Unicorn/Z3 devirtualization, symbolic VM-loop collapse, control-flow lifting, and IOC extraction for the three BattlEye targets (`BEService.exe` / `BEService.exe`, `BEDaisy_x64.sys` / `BEDaisy.sys` x64, and `BEDaisy_arm64.sys` / `BEDaisy.sys` ARM64).
+
+> **Scope Note:** All analysis and devirtualization were performed **statically / offline without a live game or live kernel session**, representing the maximum recoverable static ceiling from the binaries alone.
 
 ## Target Matrix
 
