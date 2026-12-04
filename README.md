@@ -21,7 +21,8 @@ battleye-threat-intel/
 │   ├── 03-kernel-callbacks-and-irp.md # Kernel callbacks, minifilter, and IRP_MJ_READ/WRITE
 │   ├── 04-service-ipc-and-network.md  # Service IPC, pipe, network endpoints, crypto
 │   ├── 05-structs-and-strings.md      # Reconstructed C structs & decrypted strings
-│   └── 06-detection-vectors.md        # Driver load, thread/module, handle & env checks
+│   ├── 06-detection-vectors.md        # Driver load, thread/module, handle & env checks
+│   └── 07-semantic-devirtualization.md # SSA context maps, Z3 proofs & DSE results
 ├── decompiled/
 │   ├── bedaisy_arm64_callbacks.c      # IDA Pro 9.5 Hex-Rays C output (ARM64 callbacks)
 │   ├── bedaisy_arm64_deep.c           # IDA Pro 9.5 Hex-Rays C output (24 clean ARM64 funcs)
