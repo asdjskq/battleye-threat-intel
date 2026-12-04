@@ -21,6 +21,6 @@
   - Used for file/module hashing and HWID/heartbeat digest computation (exact HWID input components inside the VM section `0x2e35000..0x4479000` remain virtualized).
 - **WinTrust SIP Verification (`service-unpacked.exe`):**
   - Verifies Authenticode/SIP signatures via `\Windows\System32\WINTRUST.DLL` and registry key `SOFTWARE\Microsoft\Cryptography\OID\EncodingType 0\CryptSIPDllVerifyIndirectData` with GUIDs `{C689AAB8-8E78-11D1-8C47-00C04FC295EE}` and `{DE351A43-8E59-11D0-8C47-00C04FC295EE}`.
-- **Kernel Driver Crypto (`diddy1.sys` / `amd64-unpacked.sys`):**
+- **Kernel Driver Crypto (`BEDaisy_x64.sys` / `amd64-unpacked.sys`):**
   - **SHA-512** (`K[0] = 0x428a2f98d728ae22` at `0x140027200`, `sha512` string at `0x140027130`) + **LibTomMath** (`0x140027638`) + **Base64** (`0x140028460`) for RSA signature verification of streamed modules/heartbeats.
   - **SHA-256** (`0x140027204` / `0x1400193ba`), **MD5/SHA-1** (`0x1400faaac`), **CRC32** (`0x1401a8283`), **FNV-1a 64-bit** (`0x14279c299`).

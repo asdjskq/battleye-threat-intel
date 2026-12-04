@@ -1,8 +1,8 @@
 # Phase 2: Virtual Machine Devirtualization
 
-## 1. AMD64 Architecture (`diddy1.sys` & `service-unpacked.exe`)
+## 1. AMD64 Architecture (`BEDaisy_x64.sys` & `service-unpacked.exe`)
 
-Both `diddy1.sys` and `service-unpacked.exe` share the same custom **XMM-state VM** and `.text` obfuscation engine:
+Both `BEDaisy_x64.sys` and `service-unpacked.exe` share the same custom **XMM-state VM** and `.text` obfuscation engine:
 
 - **`.text` Opaque Predicates & Computed Jumps:**
   - Blocks save `rax`, `rcx`, `rdx`, `rbp`, `xmm0..xmm4`, execute `smsw`, `pmovmskb`, `movmskps`, `movmskpd`, `packuswb`, `adc`/`sbb` sequences, and jump via `jmp reg`.
@@ -13,9 +13,9 @@ Both `diddy1.sys` and `service-unpacked.exe` share the same custom **XMM-state V
   - **VM Entry Points:** `189` unique VM entry points called from `.text` in `amd64-unpacked.sys` (top: `0x1400379f0`, `0x1400381ef`, `0x140036b88`) and `517` in `service-unpacked.exe`.
   - **Native Call Bridge:** `0x14279d0eb: call rax` with fast-fail check `0x14279d113: jne 0x14279d08c` (`int 0x29`).
 
-## 2. ARM64 Architecture (`diddy2.sys` / `arm64-unpacked.sys`)
+## 2. ARM64 Architecture (`BEDaisy_arm64.sys` / `arm64-unpacked.sys`)
 
-`diddy2.sys` uses an ARM64 VM with Mixed Boolean-Arithmetic (MBA) constant obfuscation:
+`BEDaisy_arm64.sys` uses an ARM64 VM with Mixed Boolean-Arithmetic (MBA) constant obfuscation:
 
 - **VM Entry Stubs (571 total):**
   Every virtualized block begins with a `0x3c`-byte stub (`sub sp, sp, #0x40; str x0, [sp]; mrs x0, nzcv; str x0, [sp, #0x10]`), loads two 32-bit keys (`key1`, `key2`) via `adr x0, ...; ldr w0, [x0]` into `[sp+0x30]` and `[sp+0x20]`, pops `x0`, and branches to one of **11** VM dispatchers:

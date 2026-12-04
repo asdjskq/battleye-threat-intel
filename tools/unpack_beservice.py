@@ -5,7 +5,7 @@ from unicorn import *
 from unicorn.x86_const import *
 
 BASE_DIR = r"C:\Users\djsdss\Downloads\BattlEye"
-EXE_PATH = os.path.join(BASE_DIR, "diddy.exe")
+EXE_PATH = os.path.join(BASE_DIR, "BEService.exe")
 OUT_PATH = os.path.join(BASE_DIR, "service-unpacked.exe")
 
 def build_fake_dll(base_addr, name, exports):
@@ -149,7 +149,7 @@ def main():
     stub_lookup.update(nt_map)
     
     # Build LDR_DATA_TABLE_ENTRY list (InLoadOrderModuleList at ldr+0x10)
-    # Entry 0: diddy.exe, Entry 1: ntdll.dll, Entry 2: KERNEL32.dll
+    # Entry 0: BEService.exe, Entry 1: ntdll.dll, Entry 2: KERNEL32.dll
     e0 = sys_base + 0x5000
     e1 = sys_base + 0x5200
     e2 = sys_base + 0x5400
@@ -172,14 +172,14 @@ def main():
     uc.mem_write(ldr + 0x20, struct.pack("<QQ", e0 + 0x10, e2 + 0x10))
     uc.mem_write(ldr + 0x30, struct.pack("<QQ", e0 + 0x20, e2 + 0x20))
     
-    write_ldr_entry(e0, e1, head, image_base, r"C:\Windows\System32\diddy.exe", "diddy.exe")
+    write_ldr_entry(e0, e1, head, image_base, r"C:\Windows\System32\BEService.exe", "BEService.exe")
     write_ldr_entry(e1, e2, e0, nt_base, r"C:\Windows\System32\ntdll.dll", "ntdll.dll")
     write_ldr_entry(e2, head, e1, k32_base, r"C:\Windows\System32\KERNEL32.dll", "KERNEL32.dll")
     
     # Dynamic heap & dynamic DLLs
     next_alloc = 0x0000010000000000
     next_dll_base = 0x00007FF830000000
-    loaded_dlls = {"kernel32.dll": k32_base, "ntdll.dll": nt_base, "diddy.exe": image_base}
+    loaded_dlls = {"kernel32.dll": k32_base, "ntdll.dll": nt_base, "BEService.exe": image_base}
     dynamic_stubs = {}
     resolved_iat = [] # (dll, name, stub_addr)
     

@@ -1,20 +1,20 @@
 {
   "samples": {
-    "diddy.exe": {
+    "BEService.exe": {
       "original_name": "BEService.exe",
       "pdb": "BEService.pdb",
       "arch": "x64",
       "size": 29288168,
       "sha256": "eb34d90021d6152c58fdea28c23f865e54c8fa1f2f14488b055732745e0bb317"
     },
-    "diddy1.sys": {
+    "BEDaisy_x64.sys": {
       "original_name": "BEDaisy.sys",
       "pdb": "BEDaisy.pdb",
       "arch": "x64",
       "size": 42045168,
       "sha256": "a0b048716fb12fea0c7a1c79444cb07e3ca696aa5b466e965e54c9a578ed1d88"
     },
-    "diddy2.sys": {
+    "BEDaisy_arm64.sys": {
       "original_name": "BEDaisy.sys",
       "pdb": "BEDaisy.pdb",
       "arch": "ARM64",

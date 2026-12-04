@@ -1,8 +1,8 @@
 # Phase 3A: Kernel Callbacks, Minifilter & IRP Dispatch
 
-All kernel callback addresses and `DriverObject` dispatch pointers were extracted via Unicorn ARM64 emulation of `diddy2.sys` (`DriverEntry` at `0x140465000`) and verified by direct disassembly.
+All kernel callback addresses and `DriverObject` dispatch pointers were extracted via Unicorn ARM64 emulation of `BEDaisy_arm64.sys` (`DriverEntry` at `0x140465000`) and verified by direct disassembly.
 
-## 1. Kernel Callbacks (`diddy2.sys` / `arm64-unpacked.sys`)
+## 1. Kernel Callbacks (`BEDaisy_arm64.sys` / `arm64-unpacked.sys`)
 
 | Callback Type | Registration API | Handler VA | Notes |
 |---|---|---|---|

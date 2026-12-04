@@ -1,7 +1,7 @@
 #pragma once
 #include <stdint.h>
 
-// Reconstructed from arm64-unpacked.sys (diddy2.sys) and amd64-unpacked.sys (diddy1.sys)
+// Reconstructed from arm64-unpacked.sys (BEDaisy_arm64.sys) and amd64-unpacked.sys (BEDaisy_x64.sys)
 // Global struct base: 0x140463040 (ARM64)
 
 typedef struct _BE_MODULE_ENTRY {

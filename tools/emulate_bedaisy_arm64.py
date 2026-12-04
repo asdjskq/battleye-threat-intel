@@ -3,14 +3,14 @@ from unicorn import *
 from unicorn.arm64_const import *
 
 BASE_DIR = r"C:\Users\djsdss\Downloads\BattlEye"
-SYS2_PATH = os.path.join(BASE_DIR, "diddy2.sys")
+SYS2_PATH = os.path.join(BASE_DIR, "BEDaisy_arm64.sys")
 
 def main():
     pe = pefile.PE(SYS2_PATH, fast_load=False)
     ib = pe.OPTIONAL_HEADER.ImageBase
     sz = pe.OPTIONAL_HEADER.SizeOfImage
     ep = ib + pe.OPTIONAL_HEADER.AddressOfEntryPoint
-    print(f"[*] diddy2.sys ImageBase={hex(ib)} SizeOfImage={hex(sz)} EP={hex(ep)}")
+    print(f"[*] BEDaisy_arm64.sys ImageBase={hex(ib)} SizeOfImage={hex(sz)} EP={hex(ep)}")
 
     uc = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
     # Enable VFP/NEON (CPACR_EL1) just in case

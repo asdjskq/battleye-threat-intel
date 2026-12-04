@@ -3,7 +3,7 @@ from unicorn import *
 from unicorn.x86_const import *
 
 BASE_DIR = r"C:\Users\djsdss\Downloads\BattlEye"
-SYS1_PATH = os.path.join(BASE_DIR, "diddy1.sys")
+SYS1_PATH = os.path.join(BASE_DIR, "BEDaisy_x64.sys")
 OUT_PATH = os.path.join(BASE_DIR, "amd64-unpacked.sys")
 
 def build_fake_sys(base_addr, name, exports):
@@ -45,7 +45,7 @@ def main():
     ib = pe.OPTIONAL_HEADER.ImageBase
     sz = pe.OPTIONAL_HEADER.SizeOfImage
     ep = ib + pe.OPTIONAL_HEADER.AddressOfEntryPoint
-    print(f"[*] diddy1.sys ImageBase={hex(ib)} SizeOfImage={hex(sz)} EP={hex(ep)}")
+    print(f"[*] BEDaisy_x64.sys ImageBase={hex(ib)} SizeOfImage={hex(sz)} EP={hex(ep)}")
 
     uc = Uc(UC_ARCH_X86, UC_MODE_64)
     uc.mem_map(ib, (sz + 0xFFF) & ~0xFFF, UC_PROT_ALL)

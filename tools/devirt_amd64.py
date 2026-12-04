@@ -169,7 +169,7 @@ def process_binary(in_name, out_name):
     pe = pefile.PE(in_path, fast_load=True)
     with open(in_path, "rb") as f:
         raw = bytearray(f.read())
-    # If raw is file-mapped (diddy1.sys), convert to VA-mapped buffer or patch at file offsets
+    # If raw is file-mapped (BEDaisy_x64.sys), convert to VA-mapped buffer or patch at file offsets
     # Note: amd64-unpacked.sys and service-unpacked.exe already have PointerToRawData == VirtualAddress!
     md = Cs(CS_ARCH_X86, CS_MODE_64)
     sleds = fold_jump_sleds(raw, pe, md)

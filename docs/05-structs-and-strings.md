@@ -9,7 +9,7 @@ See [`structs/battleye_structs.h`](../structs/battleye_structs.h) for the full C
 
 ## 2. Decrypted Strings & APIs
 
-### `diddy2.sys` (`arm64-unpacked.sys`) Runtime-Decrypted Strings
+### `BEDaisy_arm64.sys` (`arm64-unpacked.sys`) Runtime-Decrypted Strings
 - `\Device\BattlEye`
 - `\DosDevices\BattlEye`
 - `363220` (ObRegisterCallbacks Altitude)
@@ -17,13 +17,13 @@ See [`structs/battleye_structs.h`](../structs/battleye_structs.h) for the full C
 - `BEDaisy.pdb` (`0x140458200`)
 - All 120 dynamically resolved `ntoskrnl.exe` / `FLTMGR.SYS` APIs (including `ObRegisterCallbacks`, `PsSetCreateProcessNotifyRoutineEx`, `PsSetCreateThreadNotifyRoutine`, `PsSetLoadImageNotifyRoutine`, `FltRegisterFilter`, `MmCopyVirtualMemory`, `MmCopyMemory`, `MmMapIoSpace`, `ZwDeviceIoControlFile`, `ZwTraceControl`, `ExEnumHandleTable`).
 
-### `diddy1.sys` (`amd64-unpacked.sys`) Strings
+### `BEDaisy_x64.sys` (`amd64-unpacked.sys`) Strings
 - `BEDaisy.pdb` (`0x140028610`)
 - `LibTomMath` (`0x140027638`), `sha512` (`0x140027130`), Base64 alphabet (`0x140028460`)
 - `FltRegisterFilter`, `FltUnregisterFilter`, `FltStartFiltering`, `FltGetFileNameInformation`, `FltReleaseFileNameInformation`, `FltQueryInformationFile`, `FltGetRequestorProcessId`
 - `NtReadVirtualMemory`, `NtWriteVirtualMemory`, `ZwSuspendThread`, `ZwGetContextThread`, `ZwProtectVirtualMemory`, `NtDeviceIoControlFile`
 
-### `diddy.exe` (`service-unpacked.exe`) Strings
+### `BEService.exe` (`service-unpacked.exe`) Strings
 - `BEService.pdb` (`0x14004e728`)
 - `\\.\pipe\BattlEye`, `SYSTEM\CurrentControlSet\Services\BEDaisy`, `32\WINTRUST.DLL`
 - `%S1.battleye.com`, `arma2oa`, `arma3`, `Windows Test-Signing Mode not supported`, `Kernel Debugging enabled`, `Driver Init Error (%u)`, `Driver Load Error (%u)`
