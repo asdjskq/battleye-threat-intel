@@ -1,0 +1,455 @@
+{
+  "BEDaisy_x64": {
+    "file": "amd64-devirted.sys",
+    "arch": "x64",
+    "sections": [
+      {
+        "name": ".text",
+        "va_start": "0x140001000",
+        "va_end": "0x140025a4f",
+        "vsize": "0x24a4f",
+        "chars": "0x68000020"
+      },
+      {
+        "name": ".rdata",
+        "va_start": "0x140026000",
+        "va_end": "0x140029aec",
+        "vsize": "0x3aec",
+        "chars": "0x48000040"
+      },
+      {
+        "name": ".data",
+        "va_start": "0x14002a000",
+        "va_end": "0x14002d110",
+        "vsize": "0x3110",
+        "chars": "0xc8000040"
+      },
+      {
+        "name": ".text",
+        "va_start": "0x14002e000",
+        "va_end": "0x14002ed20",
+        "vsize": "0xd20",
+        "chars": "0x68000020"
+      },
+      {
+        "name": "INIT",
+        "va_start": "0x14002f000",
+        "va_end": "0x14002f1d4",
+        "vsize": "0x1d4",
+        "chars": "0x68000020"
+      },
+      {
+        "name": ".reloc",
+        "va_start": "0x140030000",
+        "va_end": "0x1400300a0",
+        "vsize": "0xa0",
+        "chars": "0x40000040"
+      },
+      {
+        "name": "<unnamed>",
+        "va_start": "0x140031000",
+        "va_end": "0x142801000",
+        "vsize": "0x27d0000",
+        "chars": "0x68000020"
+      },
+      {
+        "name": "<unnamed>",
+        "va_start": "0x142801000",
+        "va_end": "0x142802000",
+        "vsize": "0x1000",
+        "chars": "0xc8000000"
+      },
+      {
+        "name": "<unnamed>",
+        "va_start": "0x142802000",
+        "va_end": "0x14280e000",
+        "vsize": "0xc000",
+        "chars": "0x48000000"
+      },
+      {
+        "name": ".pdata",
+        "va_start": "0x14280e000",
+        "va_end": "0x14281aabc",
+        "vsize": "0xcabc",
+        "chars": "0x48000040"
+      }
+    ],
+    "pdata_total_funcs": 4325,
+    "text_funcs": 623,
+    "vm_section_funcs": 3702,
+    "unique_vm_entries_from_text": 189,
+    "top_vm_entries": [
+      [
+        "0x1400379f0",
+        8
+      ],
+      [
+        "0x1400381ef",
+        7
+      ],
+      [
+        "0x140036b88",
+        7
+      ],
+      [
+        "0x140038a88",
+        6
+      ],
+      [
+        "0x1427b025d",
+        5
+      ],
+      [
+        "0x1427b0231",
+        5
+      ],
+      [
+        "0x1427b0447",
+        5
+      ],
+      [
+        "0x1427b00be",
+        5
+      ],
+      [
+        "0x1427b00ea",
+        5
+      ],
+      [
+        "0x1427affa9",
+        5
+      ],
+      [
+        "0x1427aff3c",
+        5
+      ],
+      [
+        "0x14006d39e",
+        5
+      ],
+      [
+        "0x14007284c",
+        4
+      ],
+      [
+        "0x14140b9a1",
+        4
+      ],
+      [
+        "0x140e1e67b",
+        4
+      ]
+    ],
+    "vm_section_stats": {
+      "range": "0x140031000..0x142801000",
+      "size_bytes": 41746432,
+      "movmskpd_ops": 69451,
+      "pmovmskb_ops": 62927,
+      "lea_rsp_prologues": 1460
+    }
+  },
+  "BEService_x64": {
+    "file": "service-devirted.exe",
+    "arch": "x64",
+    "sections": [
+      {
+        "name": ".text",
+        "va_start": "0x140001000",
+        "va_end": "0x1400331a0",
+        "vsize": "0x321a0",
+        "chars": "0x60000020"
+      },
+      {
+        "name": ".rdata",
+        "va_start": "0x140034000",
+        "va_end": "0x140050f68",
+        "vsize": "0x1cf68",
+        "chars": "0x40000040"
+      },
+      {
+        "name": ".data",
+        "va_start": "0x140051000",
+        "va_end": "0x140057c98",
+        "vsize": "0x6c98",
+        "chars": "0xc0000040"
+      },
+      {
+        "name": ".text",
+        "va_start": "0x140058000",
+        "va_end": "0x140059968",
+        "vsize": "0x1968",
+        "chars": "0x60000020"
+      },
+      {
+        "name": "_RDATA",
+        "va_start": "0x14005a000",
+        "va_end": "0x14005a0fc",
+        "vsize": "0xfc",
+        "chars": "0x40000040"
+      },
+      {
+        "name": ".fptable",
+        "va_start": "0x14005b000",
+        "va_end": "0x14005b100",
+        "vsize": "0x100",
+        "chars": "0xc0000040"
+      },
+      {
+        "name": ".rsrc",
+        "va_start": "0x14005c000",
+        "va_end": "0x142e33948",
+        "vsize": "0x2dd7948",
+        "chars": "0x40000040"
+      },
+      {
+        "name": ".reloc",
+        "va_start": "0x142e34000",
+        "va_end": "0x142e34690",
+        "vsize": "0x690",
+        "chars": "0x40000040"
+      },
+      {
+        "name": "<unnamed>",
+        "va_start": "0x142e35000",
+        "va_end": "0x144479000",
+        "vsize": "0x1644000",
+        "chars": "0x60000020"
+      },
+      {
+        "name": "<unnamed>",
+        "va_start": "0x144479000",
+        "va_end": "0x14447a000",
+        "vsize": "0x1000",
+        "chars": "0xc0000000"
+      },
+      {
+        "name": "<unnamed>",
+        "va_start": "0x14447a000",
+        "va_end": "0x144485000",
+        "vsize": "0xb000",
+        "chars": "0x40000000"
+      },
+      {
+        "name": ".pdata",
+        "va_start": "0x144485000",
+        "va_end": "0x144492860",
+        "vsize": "0xd860",
+        "chars": "0x48000040"
+      },
+      {
+        "name": ".packer0",
+        "va_start": "0x144493000",
+        "va_end": "0x14449301d",
+        "vsize": "0x1d",
+        "chars": "0xc0000080"
+      },
+      {
+        "name": ".packer1",
+        "va_start": "0x144494000",
+        "va_end": "0x146080000",
+        "vsize": "0x1bec000",
+        "chars": "0x60000060"
+      }
+    ],
+    "pdata_total_funcs": 4616,
+    "text_funcs": 1080,
+    "vm_section_funcs": 3536,
+    "unique_vm_entries_from_text": 517,
+    "top_vm_entries": [
+      [
+        "0x142e54922",
+        12
+      ],
+      [
+        "0x142e699a4",
+        11
+      ],
+      [
+        "0x142e93348",
+        11
+      ],
+      [
+        "0x142e6ea3a",
+        11
+      ],
+      [
+        "0x142e42459",
+        10
+      ],
+      [
+        "0x142e356b6",
+        10
+      ],
+      [
+        "0x142e530cb",
+        10
+      ],
+      [
+        "0x142e49598",
+        10
+      ],
+      [
+        "0x142e5052e",
+        10
+      ],
+      [
+        "0x142e6b508",
+        10
+      ],
+      [
+        "0x142e6b163",
+        10
+      ],
+      [
+        "0x142e89d9d",
+        10
+      ],
+      [
+        "0x142e73e82",
+        10
+      ],
+      [
+        "0x142e809a5",
+        10
+      ],
+      [
+        "0x142e8e22a",
+        10
+      ]
+    ],
+    "vm_section_stats": {
+      "range": "0x142e35000..0x144479000",
+      "size_bytes": 23347200,
+      "movmskpd_ops": 52472,
+      "pmovmskb_ops": 46510,
+      "lea_rsp_prologues": 1756
+    }
+  },
+  "BEDaisy_arm64": {
+    "file": "arm64-devirted.sys",
+    "arch": "arm64",
+    "sections": [
+      {
+        "name": ".text",
+        "va_start": "0x140001000",
+        "va_end": "0x140457cb0",
+        "vsize": "0x456cb0",
+        "chars": "0x68000020"
+      },
+      {
+        "name": ".rdata",
+        "va_start": "0x140458000",
+        "va_end": "0x140458528",
+        "vsize": "0x528",
+        "chars": "0x48000040"
+      },
+      {
+        "name": ".data",
+        "va_start": "0x140459000",
+        "va_end": "0x140463cb4",
+        "vsize": "0xacb4",
+        "chars": "0xc8000040"
+      },
+      {
+        "name": ".pdata",
+        "va_start": "0x140464000",
+        "va_end": "0x140464128",
+        "vsize": "0x128",
+        "chars": "0x48000040"
+      },
+      {
+        "name": "INIT",
+        "va_start": "0x140465000",
+        "va_end": "0x1404651b6",
+        "vsize": "0x1b6",
+        "chars": "0x62000020"
+      },
+      {
+        "name": ".reloc",
+        "va_start": "0x140466000",
+        "va_end": "0x140466014",
+        "vsize": "0x14",
+        "chars": "0x42000040"
+      }
+    ],
+    "vm_stubs_count": 571,
+    "stub_dispatchers": [
+      [
+        "0x14032c97c",
+        323
+      ],
+      [
+        "0x14032e980",
+        93
+      ],
+      [
+        "0x14033163c",
+        70
+      ],
+      [
+        "0x140346fe0",
+        18
+      ],
+      [
+        "0x14032a978",
+        18
+      ],
+      [
+        "0x14034cfec",
+        15
+      ],
+      [
+        "0x140342fd8",
+        15
+      ],
+      [
+        "0x140344fdc",
+        11
+      ],
+      [
+        "0x14002f31c",
+        5
+      ],
+      [
+        "0x1403259b0",
+        2
+      ],
+      [
+        "0x14000d5f8",
+        1
+      ]
+    ],
+    "push_all_vm_dispatchers": [
+      "0x14000d5f8",
+      "0x140017708",
+      "0x14001970c",
+      "0x14001b710",
+      "0x14001de18",
+      "0x140022958",
+      "0x140028420",
+      "0x14002f31c",
+      "0x14003bb08",
+      "0x14003db0c",
+      "0x14004c130",
+      "0x140054698",
+      "0x1400585f8",
+      "0x140079040",
+      "0x1403259b0",
+      "0x140328974",
+      "0x14032a978",
+      "0x14032c97c",
+      "0x14032e980",
+      "0x14033163c",
+      "0x140338fc4",
+      "0x140342fd8",
+      "0x140344fdc",
+      "0x140346fe0",
+      "0x140348fe4",
+      "0x14034afe8",
+      "0x14034cfec"
+    ],
+    "br_handler_exits": 1332,
+    "vm_code_range": "0x140001000..0x14044c000",
+    "native_code_range": "0x14044c000..0x140457cb0"
+  }
+}

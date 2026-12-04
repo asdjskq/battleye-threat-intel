@@ -17,8 +17,8 @@ Both `BEDaisy_x64.sys` and `service-unpacked.exe` share the same custom **XMM-st
 
 `BEDaisy_arm64.sys` uses an ARM64 VM with Mixed Boolean-Arithmetic (MBA) constant obfuscation:
 
-- **VM Entry Stubs (571 total):**
-  Every virtualized block begins with a `0x3c`-byte stub (`sub sp, sp, #0x40; str x0, [sp]; mrs x0, nzcv; str x0, [sp, #0x10]`), loads two 32-bit keys (`key1`, `key2`) via `adr x0, ...; ldr w0, [x0]` into `[sp+0x30]` and `[sp+0x20]`, pops `x0`, and branches to one of **11** VM dispatchers:
+- **VM Entry Stubs (571 total) & Push-All-Register Dispatchers (27 total):**
+  Every virtualized block begins with a `0x3c`-byte stub (`sub sp, sp, #0x40; str x0, [sp]; mrs x0, nzcv; str x0, [sp, #0x10]`), loads two 32-bit keys (`key1`, `key2`) via `adr x0, ...; ldr w0, [x0]` into `[sp+0x30]` and `[sp+0x20]`, pops `x0`, and branches to one of **11** primary stub dispatchers (out of **27** total `str x0, [sp, #-0x10]!; str x1, [sp, #-0x10]!` VM dispatchers across `0x140001000..0x14044c000`, see [`iocs/vm_sections.json`](../iocs/vm_sections.json)):
   - `0x14032c97c` (323 stubs)
   - `0x14032e980` (93 stubs)
   - `0x14033163c` (70 stubs)
