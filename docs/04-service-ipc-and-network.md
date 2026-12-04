@@ -16,6 +16,8 @@
 
 ## 3. Cryptography, Hashing & Signature Verification
 
+- **Dynamic API Resolution & Pointer Obfuscation (`BEService.exe`):**
+  - `sub_14000C9BC` and `sub_14000DCE0` resolve encrypted DLL/API pairs via `sub_142E94CEF(dll_enc, len, key1, api_enc, len, key2)` (e.g., `&unk_14004D0D0`, len `13`, `0x4E034555EB1DFB7E`) and store rotated/XOR-obfuscated function pointers in `.data`: `__ROL8__(ptr ^ key, shift) + const`.
 - **User-Mode MD5 (`service-unpacked.exe`):**
   - `MD5_Init` at `0x140001920` (`0x67452301`, `0xefcdab89`, `0x98badcfe`, `0x10325476`), `MD5_Update` at `0x140001950`, `MD5_Transform` at `0x140001020`.
   - Used for file/module hashing and HWID/heartbeat digest computation (exact HWID input components inside the VM section `0x2e35000..0x4479000` remain virtualized).

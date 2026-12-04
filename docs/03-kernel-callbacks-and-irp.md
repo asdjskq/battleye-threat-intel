@@ -24,3 +24,8 @@ All kernel callback addresses and `DriverObject` dispatch pointers were extracte
   - `MajorFunction[0x04]` (`IRP_MJ_WRITE`): `0x140450fa0` -> `0x14021c484` (VM handler)
   - `MajorFunction[0x0E]` (`IRP_MJ_DEVICE_CONTROL`): `0x0` (Not registered; BattlEye uses `IRP_MJ_READ` and `IRP_MJ_WRITE` for buffered/direct packet IPC instead of `DeviceIoControl`)
   - `DriverUnload`: `0x14044f730` -> `0x140316ff8`
+
+### `IRP_MJ_WRITE` / `IRP_MJ_READ` Packet Behavior (Unicorn ARM64 Trace)
+- **First `IRP_MJ_WRITE`:** Calls `ProbeForRead`, reads `IOSL+0x8` (`Length`), reads a 4-byte header at `Buffer+0x00`, copies `Buffer+0x04..` via `sub_14044D120` (`memcpy`), sets session flag `BE_GLOBALS+0x00f = 1` and writes `LauncherProcessId` (`BE_GLOBALS+0x238`), completing with `IoStatus.Information = Length - 4` (`0xfc` for `0x100`).
+- **`IRP_MJ_READ`:** Calls `ProbeForWrite`, accesses `ProtectedProcess` (`+0x578`), `ProcessTrackingList` (`+0x580`), and `ModuleListHead` (`+0x010`), writing an XOR-masked/encrypted telemetry stream (`IoStatus.Information = Length - 4`).
+- **Scanner System Thread (`0x14044f320` -> `sub_1401E5AA8`):** Waits on `0x140463530` (`STATUS_TIMEOUT` = continue loop, `STATUS_WAIT_0` = `PsTerminateSystemThread`), runs `ZwQuerySystemInformation(SystemProcessInformation = 5)` and `PsLookupThreadByThreadId(0..0xFFFC)` (`sub_14044ECE0`).

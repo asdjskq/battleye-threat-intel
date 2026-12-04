@@ -24,7 +24,10 @@ battleye-threat-intel/
 │   └── 06-detection-vectors.md        # Driver load, thread/module, handle & env checks
 ├── decompiled/
 │   ├── bedaisy_arm64_callbacks.c      # IDA Pro 9.5 Hex-Rays C output (ARM64 callbacks)
-│   └── beservice_x64_functions.c      # IDA Pro 9.5 Hex-Rays C output (BEService MD5)
+│   ├── bedaisy_arm64_deep.c           # IDA Pro 9.5 Hex-Rays C output (24 clean ARM64 funcs)
+│   ├── bedaisy_x64_top.c              # IDA Pro 9.5 Hex-Rays C output (top 15 BEDaisy_x64 funcs)
+│   ├── beservice_x64_functions.c      # IDA Pro 9.5 Hex-Rays C output (BEService MD5)
+│   └── beservice_x64_deep.c           # IDA Pro 9.5 Hex-Rays C output (top 20 BEService funcs)
 ├── iocs/
 │   └── iocs.json                      # Machine-readable IOCs
 ├── structs/
