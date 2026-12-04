@@ -21,6 +21,15 @@ All vectors below are directly observed in [`decompiled/bedaisy_arm64_callbacks.
 - Registered on `PsProcessType` and `PsThreadType` at Altitude `363220` (`OB_OPERATION_HANDLE_CREATE | OB_OPERATION_HANDLE_DUPLICATE`).
 - Strips `DesiredAccess` (`*v2 &= 0xFFFFFFE7`, `*v2 &= ~1083`, `*v2 &= ~2u`) for non-whitelisted callers (whitelists observed: `"BlackCipher64."`, `"VeiledExperts-"`).
 
-## 5. Environment, Signature & Self-Integrity Checks
+## 5. System Thread & Hidden Thread Scanner (`sub_14044ECE0` @ `0x14044ece0`)
+- Queries `ZwQuerySystemInformation(SystemProcessInformation = 5)` and locates `System` (`PsInitialSystemProcess`).
+- **Hidden Thread Sweep:** Brute-forces TIDs `0..0xFFFC` (`j += 4`) via `PsLookupThreadByThreadId` to find `System` threads missing from `SYSTEM_PROCESS_INFORMATION`, querying `ThreadQuerySetWin32StartAddress` (`9`) and `ThreadTimes` (`1`).
+- **Unbacked StartAddress Code Dump:** Checks each `System` thread `StartAddress` against `g_DriverLoadQueueHead2` (`BE_DRIVER_LOAD_ENTRY` bounds). For unbacked/unknown start addresses, if `MmIsAddressValid(StartAddress)` is true, copies **64 bytes** (`v50..v57`) of code at `StartAddress` and queues a **91-byte** telemetry packet via `sub_14044E660(&v48, 91)`.
+
+## 6. Minifilter `'MZ'` PE-Open Monitor (`sub_140451060` @ `0x140451060`)
+- When `FltGetRequestorProcess(Data) == g_ProtectedProcess`, calls `FltReadFile` for 2 bytes at offset `0` and checks for `0x5A4D` (`'MZ'`).
+- On match, resolves the path via `IoQueryFileDosDeviceName` or `FltGetFileNameInformation` and queues a `1072`-byte record at `qword_1404635C0`.
+
+## 7. Environment, Signature & Self-Integrity Checks
 - **Boot Configuration:** Blocks `"Windows Test-Signing Mode not supported"` (`0x14003d448`) and `"Kernel Debugging enabled"` (`0x14003d470`) in `BEService.exe`.
 - **Signature & Hashing:** `BEService.exe` uses `WINTRUST.DLL` (`CryptSIPDllVerifyIndirectData`) and `MD5` (`0x140001920`); `BEDaisy_x64.sys` embeds `SHA-512` + `LibTomMath` + `Base64`, `SHA-256`, `CRC32`, and checks `.rdata` via `MmGetPhysicalAddress` + `MmMapIoSpace`.
