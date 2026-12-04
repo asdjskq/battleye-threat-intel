@@ -12,6 +12,19 @@ typedef struct _BE_MODULE_ENTRY {
     struct _BE_MODULE_ENTRY* Next;// +0x220
 } BE_MODULE_ENTRY;                // Size: 0x228 (PoolTag: 'EB' / 0x4542)
 
+typedef struct _BE_DRIVER_LOAD_ENTRY {
+    uint8_t  Header[0x102];             // +0x000
+    uint16_t DosImagePath[256];         // +0x102 (+258, from IoQueryFileDosDeviceName)
+    uint8_t  Pad_302[0x206];            // +0x302
+    uint64_t ImageBase;                 // +0x508 (+1288)
+    uint32_t ImageSize;                 // +0x510 (+1296)
+    uint32_t AddressOfEntryPoint;       // +0x514 (+1300)
+    uint32_t TimeDateStamp;             // +0x518 (+1304)
+    uint32_t OptionalHdrField_AC;       // +0x51C (+1308)
+    uint8_t  Pad_520[0x8];              // +0x520
+    struct _BE_DRIVER_LOAD_ENTRY* Next; // +0x528 (+1320 = 165 * 8)
+} BE_DRIVER_LOAD_ENTRY;                 // Size: 0x530 (1328 bytes, PoolTag: 'EB' / 0x4542)
+
 typedef struct _BE_PROCESS_TRACKING_ENTRY {
     uint8_t  ProcessData[0x418];  // +0x000
     uint32_t State;               // +0x418 (1 = active/complete, 0 = pending)
