@@ -45,6 +45,15 @@ for vm_va_hex, info in report.get("vm_context_maps", {}).items():
 # Recreate function boundaries & run autoanalysis
 for fva in sorted(patched_funcs):
     ida_funcs.del_func(fva)
+    ida_bytes.del_items(fva, ida_bytes.DELIT_EXPAND, 0x250)
+    ea = fva
+    while ea < fva + 0x250:
+        sz = idc.create_insn(ea)
+        if sz <= 0:
+            break
+        if ida_bytes.get_byte(ea) == 0xE9: # Stop at our folded jmp rel32
+            break
+        ea += sz
     ida_funcs.add_func(fva)
 
 ida_auto.auto_wait()

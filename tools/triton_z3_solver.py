@@ -299,6 +299,27 @@ def main():
                             if len(patch_bytes) == 5:
                                 rva_p = patch_start - ib
                                 buf[rva_p : rva_p + total_sz] = patch_bytes + b"\x90" * (total_sz - 5)
+                                # Also strip dead opaque math between prologue (nop+smsw) and patch_start!
+                                obf_start = None
+                                for m_idx in range(idx - 1, -1, -1):
+                                    if insns[m_idx].mnemonic == "smsw":
+                                        obf_start = insns[m_idx].address
+                                        # Walk back to nop right after movdqu if present
+                                        if m_idx > 0 and insns[m_idx - 1].mnemonic == "nop":
+                                            obf_start = insns[m_idx - 1].address
+                                        break
+                                if obf_start is not None and obf_start < patch_start:
+                                    dead_len = patch_start - obf_start
+                                    rva_dead = obf_start - ib
+                                    buf[rva_dead : rva_dead + dead_len] = b"\x90" * dead_len
+                                    # Jump directly from obf_start to patch_start? Even cleaner: put jmp tgt at obf_start and NOP the rest!
+                                    enc2, _ = ks.asm(f"jmp {hex(tgt)}", obf_start)
+                                    if len(enc2) == 5:
+                                        total_block_sz = (patch_start + total_sz) - obf_start
+                                        buf[rva_dead : rva_dead + total_block_sz] = bytes(enc2) + b"\x90" * (total_block_sz - 5)
+                                        patch_start = obf_start
+                                        total_sz = total_block_sz
+                                        patch_bytes = bytes(enc2)
                                 patches.append({
                                     "func_va": hex(ib + b),
                                     "patch_va": hex(patch_start),
